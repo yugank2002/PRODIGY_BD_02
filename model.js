@@ -1,28 +1,26 @@
+const mongoose = require('mongoose');
 const short = require('short-uuid');
-let database = [];
 
-const isValidElement = (email)=>{
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-const createUser = (userData)=>{
-    try{
-        const {name, email, age} = userData;
-        const id = short.generate();
-        database.push({id, name, email, age});
-        return {status: true, message: "User created successfully", user: {id, name, email, age}};
-
+const userSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    age: {
+        type: Number,
+        required: true
     }
-    catch(err){
-        return {status: false, message: err.message};
-    }
-}
+}, { timestamps: true });
 
 
 
-module.exports = {
-    database,
-    createUser,
-    isValidElement
-};
+const USER = mongoose.model('user', userSchema);
+
+
+
+module.exports = USER;
